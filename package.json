@@ -1,7 +1,7 @@
 {
   "name": "@hctlabs/compress-images-all",
   "version": "2.0.0",
-  "description": "Ultra-fast concurrent image optimizer (JPEG, PNG, GIF, SVG, WebP, AVIF) with 2-tier auto-detected cache, reference-counted orphan cleanup, and move/copy modes.",
+  "description": "Ultra-fast concurrent image optimizer (JPEG, PNG, GIF, SVG, WebP, AVIF, HEIC) with 2-tier O(1) auto-detected cache, reference-counted orphan cleanup, and move/copy modes.",
   "type": "module",
   "main": "./lib/index.mjs",
   "types": "./lib/index.d.ts",
@@ -9,6 +9,9 @@
     ".": "./lib/index.mjs"
   },
   "scripts": {
+    "start": "node node.js",
+    "compress": "node node.js",
+    "heic": "bash iphone-heic-to-jpg.sh",
     "test": "node --test tests/compress-images-all.test.mjs"
   },
   "keywords": [
@@ -19,6 +22,7 @@
     "avif",
     "sharp",
     "svgo",
+    "heic",
     "symfony"
   ],
   "author": "hctlabs",
@@ -29,13 +33,16 @@
   },
   "optionalDependencies": {
     "sharp": "^0.33.5",
-    "svgo": "^3.3.2"
+    "svgo": "^3.3.5"
   },
   "publishConfig": {
     "access": "public"
   },
   "files": [
     "lib",
+    "docs",
+    "node.js",
+    "iphone-heic-to-jpg.sh",
     "README.md"
   ]
 }
